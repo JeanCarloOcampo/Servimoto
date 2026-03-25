@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita - ServiMotos</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            padding: 10rem 0 6rem;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(255,69,0,0.1) 5%, var(--bg-dark));
+            border-bottom: 1px solid var(--border-color);
+        }
+        .page-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        .booking-container {
+            max-width: 800px;
+            margin: -4rem auto 4rem;
+            background: rgba(30, 30, 30, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 10;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .form-section-title {
+            margin: 2rem 0 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            color: var(--primary);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+            .booking-container { padding: 1.5rem; margin-top: -2rem; }
+            .page-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="text-primary">SERVI</span>MOTOS
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="index.html#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+                <a href="agendar.html" class="btn btn-primary active">Agendar Cita</a>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header Especial -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title animate-on-scroll">Reserva tu <span class="text-primary">Cita</span></h1>
+            <p class="animate-on-scroll delay-1">Selecciona el servicio que requiere tu motocicleta y el horario que mejor te convenga.</p>
+        </div>
+    </section>
+
+    <!-- Formulario de Agendamiento -->
+    <section>
+        <div class="container">
+            <div class="booking-container animate-on-scroll delay-2">
+                <form id="bookingForm">
+                    <h3 class="form-section-title" style="margin-top:0;">Datos Personales</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cli_nombre">Nombre Completo *</label>
+                            <input type="text" id="cli_nombre" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cli_telefono">Teléfono / WhatsApp *</label>
+                            <input type="tel" id="cli_telefono" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cli_email">Correo Electrónico *</label>
+                        <input type="email" id="cli_email" class="form-control" required>
+                    </div>
+
+                    <h3 class="form-section-title">Datos del Vehículo</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="moto_marca">Marca de Moto *</label>
+                            <input type="text" id="moto_marca" class="form-control" placeholder="Ej: Yamaha, KTM, Honda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="moto_modelo">Modelo y Cilindraje *</label>
+                            <input type="text" id="moto_modelo" class="form-control" placeholder="Ej: MT-09, Duke 390" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="moto_placa">Placa (Opcional)</label>
+                        <input type="text" id="moto_placa" class="form-control" placeholder="Ej: ABC-123">
+                    </div>
+
+                    <h3 class="form-section-title">Detalles del Servicio</h3>
+                    <div class="form-group">
+                        <label for="servicio_tipo">Tipo de Servicio Requerido *</label>
+                        <select id="servicio_tipo" class="form-control" required>
+                            <option value="">Seleccione una opción...</option>
+                            <option value="Mantenimiento Preventivo">Mantenimiento Preventivo</option>
+                            <option value="Reparación de Motor">Reparación de Motor</option>
+                            <option value="Sistema Eléctrico">Revisión Eléctrica</option>
+                            <option value="Suspensión">Suspensión y Dirección</option>
+                            <option value="Frenos">Frenos y Llantas</option>
+                            <option value="Diagnostico">Diagnóstico Computarizado</option>
+                            <option value="Otro">Otro servicio</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha">Fecha Deseada *</label>
+                            <input type="date" id="fecha" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hora">Hora Deseada *</label>
+                            <input type="time" id="hora" class="form-control" min="08:00" max="17:00" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="detalles">Notas o Detalles del Problema</label>
+                        <textarea id="detalles" rows="4" class="form-control" placeholder="Describe brevemente el problema de tu moto..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;">Confirmar Solicitud de Cita</button>
+                    <p style="text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                        * Al solicitar la cita te contactaremos por WhatsApp o correo para confirmar la disponibilidad real.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="index.html" class="logo">
+                    <span class="text-primary">SERVI</span>MOTOS
+                </a>
+                <p>Tu aliado de confianza en el camino.</p>
+            </div>
+            <div class="footer-bottom" style="grid-column: 1 / -1; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 2rem; text-align: center;">
+                <p>&copy; 2026 Servimotos. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
